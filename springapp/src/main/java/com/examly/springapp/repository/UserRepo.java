@@ -8,8 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface UserRepo extends JpaRepository<User, Long> {
- Optional<User> findByEmail(String email);
+public interface UserRepo extends JpaRepository<User, Integer> {
+ User findByEmail(String email);
     List<User> findByRole(String role);
+    Optional<User> findById(int id);
 }
 

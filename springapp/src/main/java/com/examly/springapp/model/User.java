@@ -10,12 +10,13 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userId;      
+    private int id;      
 
     private String username;
     private String email;
     private String role;
     private String fullName;
+
     public String getFullName() { return fullName; }
 public void setFullName(String fullName) { this.fullName = fullName; }
 
@@ -24,12 +25,12 @@ public void setFullName(String fullName) { this.fullName = fullName; }
 
     
 
-    public Long getUserId() {
-        return userId;
+    public int getId() {
+        return id;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getUsername() {

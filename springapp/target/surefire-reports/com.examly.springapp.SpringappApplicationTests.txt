@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: com.examly.springapp.SpringappApplicationTests
 -------------------------------------------------------------------------------
-Tests run: 63, Failures: 0, Errors: 14, Skipped: 0, Time elapsed: 5.871 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
-com.examly.springapp.SpringappApplicationTests.Day8_testAddUser  Time elapsed: 0.12 s  <<< ERROR!
+Tests run: 63, Failures: 0, Errors: 14, Skipped: 0, Time elapsed: 5.016 s <<< FAILURE! - in com.examly.springapp.SpringappApplicationTests
+com.examly.springapp.SpringappApplicationTests.Day8_testAddUser  Time elapsed: 0.143 s  <<< ERROR!
 jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: could not execute statement [Unknown column 'username' in 'field list'] [insert into user (email,full_name,role,username) values (?,?,?,?)]; SQL [insert into user (email,full_name,role,username) values (?,?,?,?)]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testAddUser(SpringappApplicationTests.java:550)
 Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: could not execute statement [Unknown column 'username' in 'field list'] [insert into user (email,full_name,role,username) values (?,?,?,?)]; SQL [insert into user (email,full_name,role,username) values (?,?,?,?)]
@@ -12,133 +12,137 @@ Caused by: org.hibernate.exception.SQLGrammarException: could not execute statem
 Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day8_testAddUser(SpringappApplicationTests.java:550)
 
-com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers  Time elapsed: 0.076 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers  Time elapsed: 0.089 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers(SpringappApplicationTests.java:562)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers(SpringappApplicationTests.java:562)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers(SpringappApplicationTests.java:562)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetAllUsers(SpringappApplicationTests.java:562)
 
-com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById  Time elapsed: 0.016 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById  Time elapsed: 0.021 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById(SpringappApplicationTests.java:572)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById(SpringappApplicationTests.java:572)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById(SpringappApplicationTests.java:572)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day8_testGetUserById(SpringappApplicationTests.java:572)
 
-com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser  Time elapsed: 0.013 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser  Time elapsed: 0.015 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser(SpringappApplicationTests.java:584)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser(SpringappApplicationTests.java:584)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.user_id=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.id=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser(SpringappApplicationTests.java:584)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day8_testUpdateUser(SpringappApplicationTests.java:584)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied  Time elapsed: 0.012 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied  Time elapsed: 0.025 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied(SpringappApplicationTests.java:597)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied(SpringappApplicationTests.java:597)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied(SpringappApplicationTests.java:597)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageNumberApplied(SpringappApplicationTests.java:597)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied  Time elapsed: 0.009 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied  Time elapsed: 0.011 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied(SpringappApplicationTests.java:607)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied(SpringappApplicationTests.java:607)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied(SpringappApplicationTests.java:607)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_PageSizeApplied(SpringappApplicationTests.java:607)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent  Time elapsed: 0.009 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent  Time elapsed: 0.011 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent(SpringappApplicationTests.java:617)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent(SpringappApplicationTests.java:617)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent(SpringappApplicationTests.java:617)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_SortingPresent(SpringappApplicationTests.java:617)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists  Time elapsed: 0.01 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists  Time elapsed: 0.012 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists(SpringappApplicationTests.java:628)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists(SpringappApplicationTests.java:628)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists(SpringappApplicationTests.java:628)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_ContentArrayExists(SpringappApplicationTests.java:628)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists  Time elapsed: 0.009 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists  Time elapsed: 0.014 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists(SpringappApplicationTests.java:638)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists(SpringappApplicationTests.java:638)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists(SpringappApplicationTests.java:638)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalElementsExists(SpringappApplicationTests.java:638)
 
-com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists  Time elapsed: 0.009 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists  Time elapsed: 0.012 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists(SpringappApplicationTests.java:648)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists(SpringappApplicationTests.java:648)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 limit ?,?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 order by u1_0.id limit ?,?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists(SpringappApplicationTests.java:648)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day9_testPagination_TotalPagesExists(SpringappApplicationTests.java:648)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole  Time elapsed: 0.007 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole  Time elapsed: 0.009 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole(SpringappApplicationTests.java:751)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole(SpringappApplicationTests.java:751)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole(SpringappApplicationTests.java:751)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole(SpringappApplicationTests.java:751)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail  Time elapsed: 0.007 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail  Time elapsed: 0.004 s  <<< ERROR!
+jakarta.servlet.ServletException: 
+Handler dispatch failed: java.lang.Error: Unresolved compilation problem: 
+	The type UserServiceImpl must implement the inherited abstract method UserService.getUserByEmail(String)
+
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail(SpringappApplicationTests.java:762)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
-	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail(SpringappApplicationTests.java:762)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
-	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail(SpringappApplicationTests.java:762)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.lang.Error: 
+Unresolved compilation problem: 
+	The type UserServiceImpl must implement the inherited abstract method UserService.getUserByEmail(String)
+
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail(SpringappApplicationTests.java:762)
 
-com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound  Time elapsed: 0.005 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound  Time elapsed: 0.008 s  <<< ERROR!
+jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound(SpringappApplicationTests.java:783)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]; SQL [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound(SpringappApplicationTests.java:783)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
+Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.role=?] [Unknown column 'u1_0.username' in 'field list'] [n/a]
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound(SpringappApplicationTests.java:783)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.username' in 'field list'
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUsersByRole_NotFound(SpringappApplicationTests.java:783)
 
 com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail_NotFound  Time elapsed: 0.005 s  <<< ERROR!
-jakarta.servlet.ServletException: Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
+jakarta.servlet.ServletException: 
+Handler dispatch failed: java.lang.Error: Unresolved compilation problem: 
+	The type UserServiceImpl must implement the inherited abstract method UserService.getUserByEmail(String)
+
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail_NotFound(SpringappApplicationTests.java:792)
-Caused by: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]; SQL [n/a]
-	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail_NotFound(SpringappApplicationTests.java:792)
-Caused by: org.hibernate.exception.SQLGrammarException: JDBC exception executing SQL [select u1_0.user_id,u1_0.email,u1_0.full_name,u1_0.role,u1_0.username from user u1_0 where u1_0.email=?] [Unknown column 'u1_0.user_id' in 'field list'] [n/a]
-	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail_NotFound(SpringappApplicationTests.java:792)
-Caused by: java.sql.SQLSyntaxErrorException: Unknown column 'u1_0.user_id' in 'field list'
+Caused by: java.lang.Error: 
+Unresolved compilation problem: 
+	The type UserServiceImpl must implement the inherited abstract method UserService.getUserByEmail(String)
+
 	at com.examly.springapp.SpringappApplicationTests.Day12_testGetUserByEmail_NotFound(SpringappApplicationTests.java:792)
 
