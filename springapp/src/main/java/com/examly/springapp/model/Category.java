@@ -1,8 +1,59 @@
 package com.examly.springapp.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+@Entity
 public class Category {
+
     @Id
-    private int categoryId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long categoryId;    
+    private String description;
+    private String categoryName;
+
+    public Category() {
+    }
+
+    
+    public Category(Long categoryId, String description, String categoryName) {
+        this.categoryId = categoryId;
+        this.description = description;
+        this.categoryName = categoryName;
+    }
+
+
+    public Category(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+
+    public Long getCategoryId() {
+        return categoryId;
+    }
+
+    public void setCategoryId(Long categoryId) {
+        this.categoryId = categoryId;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+
+    public String getDescription() {
+        return description;
+    }
+
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }
+

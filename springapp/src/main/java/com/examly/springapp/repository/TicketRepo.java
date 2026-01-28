@@ -1,7 +1,12 @@
 package com.examly.springapp.repository;
 
+import com.examly.springapp.model.Ticket;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
 @Repository
-public class TicketRepo {
-    
+public interface TicketRepo extends JpaRepository<Ticket, Long> {
+    // No extra methods needed for the current tests,
+    // basic CRUD is enough.
 }
+
